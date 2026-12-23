@@ -1,0 +1,17 @@
+[
+  {
+    "file": "cart.test.mjs",
+    "name": "adds up the cart",
+    "passed": true
+  },
+  {
+    "file": "cart.test.mjs",
+    "name": "price loads before stock",
+    "passed": true
+  },
+  {
+    "file": "cart.test.mjs",
+    "name": "applies the 10% discount",
+    "passed": false
+  }
+]

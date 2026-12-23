@@ -1,0 +1,22 @@
+{
+  "name": "flaky-night-crew",
+  "version": "1.0.0",
+  "description": "Omega crew that finds flaky tests overnight and hands them to Tirion",
+  "scripts": {
+    "shift": "node src/cli.mjs",
+    "night": "node src/cli.mjs --out runs/night --hours 6.5 --every 15 --rounds 10",
+    "test": "node --test test/*.test.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-reporter=lcov --test-reporter-destination=lcov.info test/*.test.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}

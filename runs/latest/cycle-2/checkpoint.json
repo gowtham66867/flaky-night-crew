@@ -1,0 +1,781 @@
+{
+  "rounds": 5,
+  "checkpoint": {
+    "id": "workflow_checkpoint_db6eff6e-e94c-42d9-b6cc-9b8262647641",
+    "phase": "finished",
+    "superstep": 10,
+    "createdAt": "2026-12-23T18:17:02.730Z",
+    "completedNodeIds": [
+      "input",
+      "scout_1",
+      "scout_2",
+      "scout_3",
+      "scout_4",
+      "scout_5",
+      "triage",
+      "fix",
+      "verify",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_1",
+      "scout_2",
+      "scout_3",
+      "scout_4",
+      "scout_5",
+      "triage",
+      "fix",
+      "verify",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-1",
+      "scout-1-scout-2",
+      "scout-2-scout-3",
+      "scout-3-scout-4",
+      "scout-4-scout-5",
+      "scout-5-triage",
+      "triage-fix",
+      "fix-verify",
+      "verify-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "root": "/Users/gowtham/Downloads/AIAgent/Sonar/flaky-night-crew/demo",
+        "fix": false
+      },
+      "nodes": {
+        "input": {
+          "root": "/Users/gowtham/Downloads/AIAgent/Sonar/flaky-night-crew/demo",
+          "fix": false
+        },
+        "scout_1": {
+          "id": "tool_call_7a9a3334-7653-423e-97b2-ee681bd8c024",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "round": 1,
+            "total": 3,
+            "failed": 1
+          },
+          "metadata": {
+            "durationMs": 182
+          }
+        },
+        "scout_2": {
+          "id": "tool_call_5d4f4f8f-d8da-45a5-9839-673497592a02",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "round": 2,
+            "total": 3,
+            "failed": 1
+          },
+          "metadata": {
+            "durationMs": 151
+          }
+        },
+        "scout_3": {
+          "id": "tool_call_63206265-6e6c-473d-976b-5201897c4438",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "round": 3,
+            "total": 3,
+            "failed": 2
+          },
+          "metadata": {
+            "durationMs": 146
+          }
+        },
+        "scout_4": {
+          "id": "tool_call_2f304374-c133-46db-b5d3-32d31d49977d",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "round": 4,
+            "total": 3,
+            "failed": 1
+          },
+          "metadata": {
+            "durationMs": 152
+          }
+        },
+        "scout_5": {
+          "id": "tool_call_ee9b5847-1f19-4cd1-8f3a-253ba3a5d636",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "round": 5,
+            "total": 3,
+            "failed": 1
+          },
+          "metadata": {
+            "durationMs": 158
+          }
+        },
+        "triage": {
+          "id": "tool_call_8de49884-0a08-4530-a0ea-973e1bf21ec8",
+          "name": "triage",
+          "ok": true,
+          "content": {
+            "verdicts": [
+              {
+                "file": "cart.test.mjs",
+                "name": "adds up the cart",
+                "passes": 5,
+                "fails": 0,
+                "verdict": "stable"
+              },
+              {
+                "file": "cart.test.mjs",
+                "name": "price loads before stock",
+                "passes": 4,
+                "fails": 1,
+                "verdict": "flaky"
+              },
+              {
+                "file": "cart.test.mjs",
+                "name": "applies the 10% discount",
+                "passes": 0,
+                "fails": 5,
+                "verdict": "broken"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 13
+          }
+        },
+        "fix": {
+          "id": "tool_call_9a48b992-c7df-4936-82fc-d2b9190ccc14",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "fixes": [
+              {
+                "file": "cart.test.mjs",
+                "name": "price loads before stock",
+                "before": {
+                  "tests": 3,
+                  "asserts": 5,
+                  "skips": 0
+                },
+                "status": "not attempted",
+                "detail": "fixing is off (run with --fix)"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 4
+          }
+        },
+        "verify": {
+          "id": "tool_call_5e0feb36-05bc-401d-ac27-275afa5d5cad",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "fixes": [
+              {
+                "file": "cart.test.mjs",
+                "name": "price loads before stock",
+                "before": {
+                  "tests": 3,
+                  "asserts": 5,
+                  "skips": 0
+                },
+                "status": "not attempted",
+                "detail": "fixing is off (run with --fix)"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "report": {
+          "id": "tool_call_de3d031c-6f55-433a-ae2e-1d84438b3549",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "path": "morning-report.md"
+          },
+          "metadata": {
+            "durationMs": 15
+          }
+        },
+        "final": {
+          "path": "morning-report.md"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T18:17:01.847Z",
+          "endedAt": "2026-12-23T18:17:01.849Z",
+          "input": {
+            "root": "/Users/gowtham/Downloads/AIAgent/Sonar/flaky-night-crew/demo",
+            "fix": false
+          },
+          "output": {
+            "root": "/Users/gowtham/Downloads/AIAgent/Sonar/flaky-night-crew/demo",
+            "fix": false
+          }
+        },
+        {
+          "nodeId": "scout_1",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T18:17:01.850Z",
+          "endedAt": "2026-12-23T18:17:02.034Z",
+          "input": {
+            "root": "/Users/gowtham/Downloads/AIAgent/Sonar/flaky-night-crew/demo",
+            "fix": false
+          },
+          "output": {
+            "id": "tool_call_7a9a3334-7653-423e-97b2-ee681bd8c024",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 1,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 182
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7a9a3334-7653-423e-97b2-ee681bd8c024",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 1,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 182
+            }
+          }
+        },
+        {
+          "nodeId": "scout_2",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T18:17:02.036Z",
+          "endedAt": "2026-12-23T18:17:02.188Z",
+          "input": {
+            "id": "tool_call_7a9a3334-7653-423e-97b2-ee681bd8c024",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 1,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 182
+            }
+          },
+          "output": {
+            "id": "tool_call_5d4f4f8f-d8da-45a5-9839-673497592a02",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 2,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 151
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5d4f4f8f-d8da-45a5-9839-673497592a02",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 2,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 151
+            }
+          }
+        },
+        {
+          "nodeId": "scout_3",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T18:17:02.189Z",
+          "endedAt": "2026-12-23T18:17:02.335Z",
+          "input": {
+            "id": "tool_call_5d4f4f8f-d8da-45a5-9839-673497592a02",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 2,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 151
+            }
+          },
+          "output": {
+            "id": "tool_call_63206265-6e6c-473d-976b-5201897c4438",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 3,
+              "total": 3,
+              "failed": 2
+            },
+            "metadata": {
+              "durationMs": 146
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_63206265-6e6c-473d-976b-5201897c4438",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 3,
+              "total": 3,
+              "failed": 2
+            },
+            "metadata": {
+              "durationMs": 146
+            }
+          }
+        },
+        {
+          "nodeId": "scout_4",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T18:17:02.335Z",
+          "endedAt": "2026-12-23T18:17:02.488Z",
+          "input": {
+            "id": "tool_call_63206265-6e6c-473d-976b-5201897c4438",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 3,
+              "total": 3,
+              "failed": 2
+            },
+            "metadata": {
+              "durationMs": 146
+            }
+          },
+          "output": {
+            "id": "tool_call_2f304374-c133-46db-b5d3-32d31d49977d",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 4,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 152
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2f304374-c133-46db-b5d3-32d31d49977d",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 4,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 152
+            }
+          }
+        },
+        {
+          "nodeId": "scout_5",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T18:17:02.489Z",
+          "endedAt": "2026-12-23T18:17:02.648Z",
+          "input": {
+            "id": "tool_call_2f304374-c133-46db-b5d3-32d31d49977d",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 4,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 152
+            }
+          },
+          "output": {
+            "id": "tool_call_ee9b5847-1f19-4cd1-8f3a-253ba3a5d636",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 5,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 158
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ee9b5847-1f19-4cd1-8f3a-253ba3a5d636",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 5,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 158
+            }
+          }
+        },
+        {
+          "nodeId": "triage",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-23T18:17:02.650Z",
+          "endedAt": "2026-12-23T18:17:02.664Z",
+          "input": {
+            "id": "tool_call_ee9b5847-1f19-4cd1-8f3a-253ba3a5d636",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "round": 5,
+              "total": 3,
+              "failed": 1
+            },
+            "metadata": {
+              "durationMs": 158
+            }
+          },
+          "output": {
+            "id": "tool_call_8de49884-0a08-4530-a0ea-973e1bf21ec8",
+            "name": "triage",
+            "ok": true,
+            "content": {
+              "verdicts": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "adds up the cart",
+                  "passes": 5,
+                  "fails": 0,
+                  "verdict": "stable"
+                },
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "passes": 4,
+                  "fails": 1,
+                  "verdict": "flaky"
+                },
+                {
+                  "file": "cart.test.mjs",
+                  "name": "applies the 10% discount",
+                  "passes": 0,
+                  "fails": 5,
+                  "verdict": "broken"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_8de49884-0a08-4530-a0ea-973e1bf21ec8",
+            "name": "triage",
+            "ok": true,
+            "content": {
+              "verdicts": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "adds up the cart",
+                  "passes": 5,
+                  "fails": 0,
+                  "verdict": "stable"
+                },
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "passes": 4,
+                  "fails": 1,
+                  "verdict": "flaky"
+                },
+                {
+                  "file": "cart.test.mjs",
+                  "name": "applies the 10% discount",
+                  "passes": 0,
+                  "fails": 5,
+                  "verdict": "broken"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          }
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-23T18:17:02.669Z",
+          "endedAt": "2026-12-23T18:17:02.676Z",
+          "input": {
+            "id": "tool_call_8de49884-0a08-4530-a0ea-973e1bf21ec8",
+            "name": "triage",
+            "ok": true,
+            "content": {
+              "verdicts": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "adds up the cart",
+                  "passes": 5,
+                  "fails": 0,
+                  "verdict": "stable"
+                },
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "passes": 4,
+                  "fails": 1,
+                  "verdict": "flaky"
+                },
+                {
+                  "file": "cart.test.mjs",
+                  "name": "applies the 10% discount",
+                  "passes": 0,
+                  "fails": 5,
+                  "verdict": "broken"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          },
+          "output": {
+            "id": "tool_call_9a48b992-c7df-4936-82fc-d2b9190ccc14",
+            "name": "fix",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "before": {
+                    "tests": 3,
+                    "asserts": 5,
+                    "skips": 0
+                  },
+                  "status": "not attempted",
+                  "detail": "fixing is off (run with --fix)"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9a48b992-c7df-4936-82fc-d2b9190ccc14",
+            "name": "fix",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "before": {
+                    "tests": 3,
+                    "asserts": 5,
+                    "skips": 0
+                  },
+                  "status": "not attempted",
+                  "detail": "fixing is off (run with --fix)"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          }
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-23T18:17:02.678Z",
+          "endedAt": "2026-12-23T18:17:02.684Z",
+          "input": {
+            "id": "tool_call_9a48b992-c7df-4936-82fc-d2b9190ccc14",
+            "name": "fix",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "before": {
+                    "tests": 3,
+                    "asserts": 5,
+                    "skips": 0
+                  },
+                  "status": "not attempted",
+                  "detail": "fixing is off (run with --fix)"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "output": {
+            "id": "tool_call_5e0feb36-05bc-401d-ac27-275afa5d5cad",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "before": {
+                    "tests": 3,
+                    "asserts": 5,
+                    "skips": 0
+                  },
+                  "status": "not attempted",
+                  "detail": "fixing is off (run with --fix)"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5e0feb36-05bc-401d-ac27-275afa5d5cad",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "before": {
+                    "tests": 3,
+                    "asserts": 5,
+                    "skips": 0
+                  },
+                  "status": "not attempted",
+                  "detail": "fixing is off (run with --fix)"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-23T18:17:02.697Z",
+          "endedAt": "2026-12-23T18:17:02.715Z",
+          "input": {
+            "id": "tool_call_5e0feb36-05bc-401d-ac27-275afa5d5cad",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "fixes": [
+                {
+                  "file": "cart.test.mjs",
+                  "name": "price loads before stock",
+                  "before": {
+                    "tests": 3,
+                    "asserts": 5,
+                    "skips": 0
+                  },
+                  "status": "not attempted",
+                  "detail": "fixing is off (run with --fix)"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_de3d031c-6f55-433a-ae2e-1d84438b3549",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "path": "morning-report.md"
+            },
+            "metadata": {
+              "durationMs": 15
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_de3d031c-6f55-433a-ae2e-1d84438b3549",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "path": "morning-report.md"
+            },
+            "metadata": {
+              "durationMs": 15
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-23T18:17:02.729Z",
+          "endedAt": "2026-12-23T18:17:02.729Z",
+          "input": {
+            "path": "morning-report.md"
+          },
+          "output": {
+            "path": "morning-report.md"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "f1f365607e98e61cbad24dc45bc7e971271ec654fe526ae0148db88a9879f7e0"
+  }
+}
